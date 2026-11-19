@@ -57,7 +57,7 @@ const FAQS = [
   { q: "Can children come along?", a: "Absolutely — the tour is family friendly for ages 4 and up. We can't accommodate infants aged 0–3, and under-18s can't be served alcohol under Australian licensing laws." },
   { q: "Where do you pick up from?", a: "Door-to-door from selected Sydney hotels, roughly between 6:35 and 7:10am. Tell us where you're staying and we'll confirm your pickup time." },
   { q: "How big are the groups?", a: "Always small — between 2 and 16 guests, never a coach. That's the whole point: a personal day with your chef and guide." },
-  { q: "What if I book direct?", a: "You save $20 per adult as a student of wine, with no booking fees — and it goes straight to Jimmy rather than a booking platform." },
+  { q: "What if I book direct?", a: "Select \"Wine Student\" at checkout to save $20 per adult, with no booking fees — and it goes straight to Jimmy rather than a booking platform." },
 ];
 
 export default async function HunterValleyTourPage() {

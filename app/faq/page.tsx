@@ -16,7 +16,7 @@ const FAQS = [
   { q: "How big are the groups?", a: "Always small — between 2 and 16 guests, never a coach. That's the whole point: a personal day with your chef and guide." },
   { q: "Can children come along?", a: "Absolutely — the tour is family friendly for ages 4 and up. We can't accommodate infants aged 0–3, and under-18s can't be served alcohol under Australian licensing laws." },
   { q: "What's included in the price?", a: "Pickup and drop-off, a progressive breakfast and lunch cooked by your chef/guide, three wine tastings matched to the menu, and comfortable air-conditioned transport all day." },
-  { q: "How do I save by booking direct?", a: "Book direct and select \"Student of wine\" at checkout to take $20 off the adult price — with no booking fees, and it goes straight to Jimmy rather than a booking platform." },
+  { q: "How do I save by booking direct?", a: "Book direct and select \"Wine Student\" at checkout to take $20 off the adult price — with no booking fees, and it goes straight to Jimmy rather than a booking platform." },
   { q: "Do you run private tours?", a: "Yes — destinations north, east, west and south of Sydney for just your group, from 2 to 16 guests. Head to the Private Tours page or send an enquiry and we'll craft the day around you." },
 ];
 

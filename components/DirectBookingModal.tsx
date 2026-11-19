@@ -52,7 +52,7 @@ export default function DirectBookingModal() {
         </h3>
         <p>
           Save <b>$20 off the adult price</b> by selecting{" "}
-          <b>&ldquo;Student of wine&rdquo;</b> at checkout.
+          <b>&ldquo;Wine Student&rdquo;</b> at checkout.
         </p>
         <button className="btn btn-wine" onClick={() => setOpen(false)}>
           Got it
