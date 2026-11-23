@@ -44,13 +44,6 @@ export const PICKUP_POINTS: PickupPoint[] = [
     mapLink: "https://goo.gl/maps/3dkZ78E2mZxTfW337",
   },
   {
-    name: "Metro Hotel Marlow Sydney Central",
-    time: "6:35am",
-    lat: -33.8791611,
-    lng: 151.2068743,
-    mapLink: "https://goo.gl/maps/nY7e4KTJtv22",
-  },
-  {
     name: "Rydges World Square, Pitt St",
     time: "6:40am",
     lat: -33.876965,
