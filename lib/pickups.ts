@@ -26,46 +26,47 @@ export const BUSINESS_BASE_POINT: BasePoint = {
 
 /**
  * Sydney CBD & Fish Market pickup points for the Hunter Valley tour, with the
- * same coordinates and times as the old site's pick-up map.
+ * same coordinates as the old site's pick-up map. Names and times are Jimmy's
+ * wording from 2026-12-03 and must match GYG, Klook, Viator and Bokun exactly.
  */
 export const PICKUP_POINTS: PickupPoint[] = [
   {
-    name: "Four Seasons Hotel (back entrance, Harrington St)",
-    time: "6:55am",
-    lat: -33.8612466,
-    lng: 151.2073942,
-    mapLink: "https://goo.gl/maps/95xpAUEQkb32",
-  },
-  {
-    name: "Meriton Suites, Sussex St",
-    time: "7:00am",
-    lat: -33.8722331,
-    lng: 151.2043321,
-    mapLink: "https://goo.gl/maps/3dkZ78E2mZxTfW337",
-  },
-  {
-    name: "Rydges World Square, Pitt St",
-    time: "6:40am",
+    name: "Rydges World Square",
+    time: "6:35am",
     lat: -33.876965,
     lng: 151.207495,
     mapLink: "https://goo.gl/maps/s2E88CpTsPB2",
   },
   {
-    name: "Sheraton Grand on the Park, Elizabeth St entrance",
+    name: "Sheraton Grand on the Park (Elizabeth Street entrance)",
     time: "6:40am",
     lat: -33.8715281,
     lng: 151.2098195,
     mapLink: "https://goo.gl/maps/Q1QXyzopd8E2",
   },
   {
-    name: "Sofitel Wentworth, Phillip St",
+    name: "Sofitel Wentworth (Phillip Street entrance)",
     time: "6:45am",
     lat: -33.8653282,
     lng: 151.2108695,
     mapLink: "https://goo.gl/maps/cfJiQkieJBs",
   },
   {
-    name: "Sydney Fish Market (outside Claudio's), drop-off in city",
+    name: "Four Seasons back entrance (Harrington Street)",
+    time: "6:55am",
+    lat: -33.8612466,
+    lng: 151.2073942,
+    mapLink: "https://goo.gl/maps/95xpAUEQkb32",
+  },
+  {
+    name: "Meriton on Sussex Street",
+    time: "7:00am",
+    lat: -33.8722331,
+    lng: 151.2043321,
+    mapLink: "https://goo.gl/maps/3dkZ78E2mZxTfW337",
+  },
+  {
+    name: "Sydney Fish Markets (outside Fish Market Cafe at main entrance) PICKUP ONLY",
     time: "7:10am",
     lat: -33.8726323,
     lng: 151.191765,
