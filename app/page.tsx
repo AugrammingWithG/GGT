@@ -2,9 +2,7 @@ import { Wine, Fish, ChefHat, UtensilsCrossed, Bus, User, Users, Hourglass } fro
 import Price from "@/components/Price";
 import TourCard from "@/components/TourCard";
 import HeroVideo from "@/components/HeroVideo";
-import CompassRose from "@/components/CompassRose";
-import ChooseDirection from "@/components/ChooseDirection";
-import RegionCard from "@/components/RegionCard";
+import PrivateTourList from "@/components/PrivateTourList";
 import StoryChapters from "@/components/StoryChapters";
 import MissionBand from "@/components/MissionBand";
 import SavingsCalculator from "@/components/SavingsCalculator";
@@ -13,13 +11,7 @@ import TrustRow from "@/components/TrustRow";
 import { getTours } from "@/lib/tours.server";
 import { toursJsonLd, SOCIAL_LINKS } from "@/lib/seo";
 import { SHOWCASE_TOURS } from "@/lib/showcase";
-import { REGIONS } from "@/lib/regions";
 import { HUNTER_VALLEY_BOOKING_HREF } from "@/lib/booking";
-
-const north = REGIONS.find((r) => r.id === "north")!;
-const east = REGIONS.find((r) => r.id === "east")!;
-const west = REGIONS.find((r) => r.id === "west")!;
-const south = REGIONS.find((r) => r.id === "south")!;
 
 // Re-fetch tour data on each request so Firestore edits show up without rebuild.
 export const dynamic = "force-dynamic";
@@ -97,37 +89,25 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* Choose a direction — the compass narrative, and the first thing you
-          hit scrolling down from the hero. It carries the heading copy that
-          used to sit above the dial below, so #directions now reads as this
-          section's continuation rather than a separately-titled block. The
-          photo beside it is fixed, not tied to the compass; the small rose in
-          the dial below still tracks the cursor. Two compasses, on purpose. */}
-      <ChooseDirection />
-
-      {/* The dial itself — the continuation of the section above, which
-          carries this block's heading. Keeps #directions: /private-tours
-          deep-links here for "every destination laid out by direction", which
-          is this list. */}
-      <section
-        className="pad compass-section"
-        id="directions"
-        aria-label="Destinations by direction"
-      >
+      {/* The four ready-made private tours, with their printable brochures.
+          Replaced the compass (choose-a-direction) section in Dec 2026: Jimmy
+          found guests wanted a set day, not to build their own. Keeps
+          id="choose" for the hero's scroll cue. */}
+      <section className="pad" id="choose">
         <div className="wrap">
-          <div className="compass-layout">
-            <RegionCard region={north} className="region-north" />
-            <div className="compass-hub">
-              <CompassRose />
-            </div>
-            <RegionCard region={west} className="region-west" />
-            <RegionCard region={east} className="region-east" />
-            <RegionCard region={south} className="region-south" />
+          <div className="sec-head">
+            <span className="eyebrow">Just your group</span>
+            <h2>Our private tours</h2>
+            <p>
+              Four ready-made days out of Sydney, each with your very own
+              driver, guide and chef. One all-inclusive price, nothing to plan.
+            </p>
           </div>
+          <PrivateTourList />
         </div>
       </section>
 
-      {/* Hunter Valley teaser, right after the compass. .flagship-hero is the
+      {/* Hunter Valley teaser, right after the private tours. .flagship-hero is the
           client-specified banner variant of .page-hero: copy stacked left over
           the photo, wide squared CTAs, white fact chips. */}
       <section

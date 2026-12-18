@@ -1,0 +1,128 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  overflow: hidden;
+  /* /private-tours?tour=x#enquire and #<tour-id> links land under the fixed header. */
+  scroll-margin-top: 110px;
+}
+
+.photo {
+  position: relative;
+  height: 240px;
+  background-size: cover;
+  display: grid;
+  place-items: end start;
+  padding: 16px 20px;
+}
+.photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.5), transparent 55%);
+}
+.photo span {
+  position: relative;
+  z-index: 1;
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 24px 26px 26px;
+}
+.body h3 {
+  font-size: 1.45rem;
+  margin-bottom: 8px;
+}
+
+.lead {
+  color: var(--ink-soft);
+  margin-bottom: 14px;
+}
+
+.highlights {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px;
+  display: grid;
+  gap: 6px;
+  flex: 1;
+  font-size: 0.92rem;
+}
+.highlights li {
+  position: relative;
+  padding-left: 22px;
+}
+.highlights li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.45em;
+  width: 9px;
+  height: 5px;
+  border-left: 2px solid var(--wine);
+  border-bottom: 2px solid var(--wine);
+  transform: rotate(-45deg);
+}
+
+.price {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  margin-bottom: 18px;
+}
+.price b {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  color: var(--wine);
+}
+.price small {
+  display: block;
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+  margin-top: 2px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.footnote {
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  max-width: 640px;
+  margin: 32px auto 0;
+}
+.footnote a {
+  color: var(--wine);
+  font-weight: 600;
+  text-decoration: underline;
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .photo {
+    height: 200px;
+  }
+}

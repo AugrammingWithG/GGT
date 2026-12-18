@@ -1,9 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import ContactFallback from "./ContactFallback";
-
-const REGION_OPTIONS = ["North", "East", "West", "South", "Not sure"];
+import { PRIVATE_TOURS } from "@/lib/privateTours";
 
 type Status = "idle" | "sending" | "ok" | "err";
 
@@ -11,7 +10,14 @@ export default function ContactForm() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
-  const [region, setRegion] = useState("");
+  // Which ready-made private tour. The tour cards' "Enquire" buttons link
+  // here as ?tour=<id>, so preselect it.
+  const [tourId, setTourId] = useState("");
+  useEffect(() => {
+    const fromUrl = new URLSearchParams(window.location.search).get("tour");
+    if (fromUrl && PRIVATE_TOURS.some((t) => t.id === fromUrl)) setTourId(fromUrl);
+  }, []);
+  const tour = PRIVATE_TOURS.find((t) => t.id === tourId);
   const [guests, setGuests] = useState("");
   const [date, setDate] = useState("");
   const [message, setMessage] = useState("");
@@ -32,11 +38,12 @@ export default function ContactForm() {
           email,
           phone,
           message,
-          region,
           preferredDate: date,
           guests: guests ? Number(guests) : 2,
-          tourId: "contact-form",
-          tourName: "Private Tour Enquiry",
+          // A chosen tour names itself in Jimmy's email subject; otherwise
+          // keep the generic contact-form enquiry.
+          tourId: tour ? `private-${tour.id}` : "contact-form",
+          tourName: tour ? tour.title : "Private Tour Enquiry",
           addOns: [],
           payOnDayAddOns: [],
           total: 0,
@@ -102,11 +109,13 @@ export default function ContactForm() {
         />
       </div>
       <div className="form-field">
-        <label htmlFor="c-region">Region of interest</label>
-        <select id="c-region" value={region} onChange={(e) => setRegion(e.target.value)}>
-          <option value="">Select a region…</option>
-          {REGION_OPTIONS.map((r) => (
-            <option key={r}>{r}</option>
+        <label htmlFor="c-tour">Which tour?</label>
+        <select id="c-tour" value={tourId} onChange={(e) => setTourId(e.target.value)}>
+          <option value="">Not sure yet, or something else</option>
+          {PRIVATE_TOURS.map((t) => (
+            <option key={t.id} value={t.id}>
+              {t.title}
+            </option>
           ))}
         </select>
       </div>
